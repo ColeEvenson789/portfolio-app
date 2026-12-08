@@ -1,7 +1,8 @@
 import { Suspense } from "react";
-import { supabase } from "../lib/supabase/client";
+import { createClient } from "../lib/supabase/server";
 
 async function DemoList() {
+    const supabase = await createClient(); // Ensure the client is created before making the query
     const { data, error } = await supabase.from("Demo").select("*");
 
     if (error) {
