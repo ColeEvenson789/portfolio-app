@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { createClient } from "./lib/supabase/client";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function Home() {
   const [email, setEmail] = useState("");
@@ -108,6 +109,12 @@ export default function Home() {
                   />
                 </div>
 
+                <div className="flex items-center justify-between text-sm text-zinc-600">
+                  <Link href="/signup" className="text-blue-600 hover:underline">
+                    Don&apos;t have an account? Sign Up
+                  </Link>
+                </div>
+
                 <button
                   type="submit"
                   className="w-full py-2.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors cursor-pointer"
@@ -125,10 +132,6 @@ export default function Home() {
       {/* Step 2: Bottom Footer */}
       <footer className="w-full py-4 px-8 bg-white/80 dark:bg-zinc-900/80 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 gap-2">
         <span>© 2026 Interview Scheduler.</span>
-        <div className="flex items-center gap-4">
-          <a href="#" className="hover:text-zinc-800 dark:hover:text-zinc-200">Privacy Policy</a>
-          <a href="#" className="hover:text-zinc-800 dark:hover:text-zinc-200">Support</a>
-        </div>
       </footer>
     </main>
   );
