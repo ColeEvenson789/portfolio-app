@@ -1,7 +1,10 @@
+import { Suspense } from "react";
+import DashboardContent from "./DashboardContent";
+
 export default function DashboardPage() {
-  return (
-    <main>
-      <h1>Signed In! Dashboard isn&apos;t ready yet!</h1>
-    </main>
-  );
+    return (
+        <Suspense fallback={<div>Loading dashboard...</div>}>
+            <DashboardContent />
+        </Suspense>
+    )
 }
