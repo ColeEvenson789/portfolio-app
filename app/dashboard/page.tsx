@@ -1,7 +1,21 @@
-export default function DashboardPage() {
+import { createClient } from "../lib/supabase/server";
+import { redirect } from "next/navigation";
+import LogoutButton from "../components/LogoutButton";
+import { connection } from "next/server";
+
+export default async function DashboardPage() {
+  await connection();
+
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if(!user) {
+    redirect("/");
+  }
+
   return (
-    <main>
+    <main className="min-h-screen flex flex-col">
       <h1>Signed In! Dashboard isn&apos;t ready yet!</h1>
-    </main>
+      <LogoutButton className="mt-auto mb-6" />    </main>
   );
 }
